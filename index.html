@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sudoku — HTML / CSS / JS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Sudoku — HTML/CSS/JS</h1>
+      <div class="muted">Tùng Hồ — Demo</div>
+    </header>
+
+    <div class="board-card">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;width:100%;justify-content:space-between">
+        <div class="controls">
+          <select id="difficulty">
+            <option value="35">Dễ (35 ô trống)</option>
+            <option value="45" selected>Trung bình (45 ô trống)</option>
+            <option value="55">Khó (55 ô trống)</option>
+          </select>
+          <button id="newBtn" class="primary">New</button>
+          <button id="pauseBtn">Pause</button>
+          <button id="hintBtn">Gợi ý</button>
+          <button id="checkBtn">Kiểm tra</button>
+          <button id="solveBtn">Giải</button>
+        </div>
+        <div class="stats">
+          <div class="muted">Time: <span id="timer">00:00</span></div>
+          <div class="muted">Mistakes: <span id="mistakes">0</span></div>
+        </div>
+      </div>
+
+      <div id="board" class="board" tabindex="0"></div>
+      <div id="pauseOverlay" class="pause-overlay">
+        <div class="pause-content">
+          <h2>Đã tạm dừng</h2>
+          <p>Nhấn vào màn hình để tiếp tục.</p>
+        </div>
+      </div>
+
+      <footer class="muted">Dùng phím số 1-9 để nhập, Backspace để xóa. Click để chọn ô.</footer>
+    </div>
+
+    <aside class="sidebar">
+      <div>
+        <div class="muted">Hướng dẫn</div>
+        <ul style="margin:6px 0 0 16px">
+          <li>Chọn ô trống, nhấn 1–9 để điền.</li>
+          <li>Gợi ý sẽ điền ô trống hợp lệ ngẫu nhiên.</li>
+          <li>Giải sẽ điền toàn bộ bảng (dành cho tham khảo).</li>
+        </ul>
+      </div>
+      <div style="margin-top:auto" class="muted">Phiên bản demo — Bạn có thể lấy mã này và tùy chỉnh thêm.</div>
+    </aside>
+  </div>
+  
+  <!-- Mobile Numpad -->
+  <div class="mobile-numpad-container">
+    <div class="kbd" id="numpad"></div>
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- Game Over Modal -->
+  <div id="gameOverModal" class="modal-overlay">
+    <div class="modal-content">
+      <h2>Trò chơi kết thúc!</h2>
+      <p>Bạn đã mắc quá 3 lỗi. Chúc bạn may mắn lần sau!</p>
+      <button id="playAgainBtn" class="primary">Chơi lại</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

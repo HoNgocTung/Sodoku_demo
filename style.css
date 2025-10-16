@@ -1,0 +1,310 @@
+:root {
+  /* New Color Palette */
+  --bg: #111827; /* gray-900 */
+  --card: #1f2937; /* gray-800 */
+  --accent: #3b82f6; /* blue-500 */
+  --text-primary: #f9fafb; /* gray-50 */
+  --text-muted: #9ca3af; /* gray-400 */
+  --border-color: #374151; /* gray-700 */
+  --fixed-bg: #4b5563; /* gray-600 */
+  --correct-text: #4ade80; /* green-400 */
+  --incorrect-text: #f87171; /* red-400 */
+  --cell-size: 56px;
+}
+* {
+  box-sizing: border-box;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text-primary);
+}
+.wrap {
+  width: 920px;
+  max-width: 96vw;
+  padding: 24px;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+  display: grid; 
+  grid-template-columns: 420px 1fr;
+  gap: 20px;
+}
+header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+h1 {
+  font-size: 18px;
+  margin: 0;
+  color: var(--accent);
+}
+.board-card {
+  position: relative;
+  background: var(--bg);
+  padding: 18px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+}
+.controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+button, select {
+  background: #374151; /* gray-700 */
+  border: 1px solid var(--border-color);
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 14px;
+}
+button.primary {
+  background: var(--accent);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(9, var(--cell-size));
+  grid-template-rows: repeat(9, var(--cell-size));
+  gap: 2px;
+  padding: 6px;
+  background: var(--bg);
+  border-radius: 8px;
+  border: 3px solid var(--border-color);
+}
+.cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card);
+  border-radius: 6px;
+  position: relative;
+  cursor: pointer;
+}
+.cell input {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 600;
+  outline: none;
+  padding: 0;
+}
+.cell.fixed {
+  background: var(--fixed-bg);
+  cursor: default;
+}
+.cell.fixed input {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+.cell.user-fixed {
+  cursor: default; /* Change cursor to indicate it's not selectable */
+}
+.cell.incorrect {
+  background-color: rgba(248, 113, 113, 0.15); /* Reddish tint */
+}
+.cell.incorrect input {
+  color: var(--incorrect-text);
+}
+.cell.correct {
+  /* We only color the text for correct inputs, not the background */
+}
+.cell.correct input {
+  color: var(--correct-text);
+}
+.cell.error {
+  animation: shake 0.3s;
+}
+.cell.selected {
+  background-color: #374151; /* gray-700 */
+}
+/* Thicker borders for 3x3 boxes */
+.cell.border-r { border-right: 3px solid var(--accent); }
+.cell.border-b { border-bottom: 3px solid var(--accent); }
+.cell.completed {
+  background-color: rgba(59, 130, 246, 0.15); /* Subtle blue tint */
+  transition: background-color 0.3s ease;
+}
+
+.pause-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(17, 24, 39, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  cursor: pointer;
+  border-radius: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.pause-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+
+.sidebar {
+  padding: 18px; 
+  background: var(--bg);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.stats {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.kbd {
+  display: none; /* Hide by default on desktop */
+}
+.kbd button {
+  height: 48px;
+  padding: 0;
+  border-radius: 6px;
+  font-size: 18px;
+}
+footer {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.muted {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--accent);
+  color: var(--text-primary);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+  z-index: 1000;
+}
+#toast.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(17, 24, 39, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: var(--card);
+  padding: 24px 32px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+
+.modal-overlay.show .modal-content {
+  transform: scale(1);
+}
+
+.mobile-numpad-container {
+  display: none; /* Hidden on desktop */
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+  100% { transform: translateX(0); }
+}
+@media (max-width: 800px) {
+  .wrap {
+    grid-template-columns: 1fr;
+  }
+  .board-card {
+    order: 2;
+  }
+  .sidebar {
+    display: none; /* Hide original sidebar on mobile */
+  }
+  .mobile-numpad-container {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0; 
+    background: var(--card);
+    padding: 12px;
+    box-shadow: 0 -5px 20px rgba(2, 6, 23, 0.5);
+    z-index: 999;
+  }
+  .kbd {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .kbd button {
+    height: 48px;
+    font-size: 20px;
+  }
+  body { padding-bottom: 80px; } /* Add padding to prevent content from being hidden by the numpad */
+}
